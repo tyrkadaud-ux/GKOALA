@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Koala — мемкоин с душой</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #1e3d2c;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .page {
+            max-width: 1000px;
+            width: 100%;
+            background: #f3f0d9;
+            border: 3px solid #2d6a4f;
+            border-radius: 30px 30px 15px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(135deg, #2d6a4f 0%, #40916c 50%, #2d6a4f 100%);
+            border-bottom: 2px solid #1b4d3e;
+            z-index: 1;
+        }
+        .page::after {
+            content: '☪️';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: #e9c46a;
+            text-shadow: 0 2px 2px #1b4d3e;
+            z-index: 2;
+        }
+        .header {
+            background: rgba(45, 106, 79, 0.15);
+            padding: 45px 20px 20px 20px;
+            text-align: center;
+            border-bottom: 2px dashed #2d6a4f;
+            position: relative;
+            z-index: 0;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            color: #1b4d3e;
+            text-shadow: 2px 2px 0 #b7e4c7;
+        }
+        .header h1 span {
+            font-size: 0.5em;
+            display: block;
+            color: #2d6a4f;
+            font-style: italic;
+        }
+        .header p {
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: #1b4d3e;
+        }
+        .ornament {
+            background: repeating-linear-gradient(45deg, #40916c, #40916c 10px, #74c69d 10px, #74c69d 20px);
+            height: 12px;
+        }
+        .coin-info {
+            padding: 30px 20px;
+            background: rgba(247, 255, 230, 0.7);
+            text-align: center;
+        }
+        .koala-icon {
+            width: 120px;
+            height: 120px;
+            background: #b7e4c7;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            border: 4px solid #2d6a4f;
+            margin-bottom: 20px;
+        }
+        .contract-box {
+            background: #e9f5e9;
+            border: 2px solid #40916c;
+            border-radius: 40px;
+            padding: 12px 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            font-family: monospace;
+            font-size: 1.1em;
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid #2d6a4f;
+        }
+        .contract-box button {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .contract-box button:hover {
+            background: #40916c;
+        }
+        .links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .links a {
+            background: #40916c;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: 0.2s;
+            border: 2px solid #1b4d3e;
+        }
+        .links a:hover {
+            background: #2d6a4f;
+            transform: scale(1.02);
+        }
+        .language-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .lang-btn {
+            background: #e9f5e9;
+            border: 2px solid #40916c;
+            border-radius: 30px;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            color: #1b4d3e;
+            font-size: 0.9em;
+        }
+        .lang-btn.active {
+            background: #2d6a4f;
+            color: white;
+            border-color: #1b4d3e;
+        }
+        .story {
+            background: #f0f7e6;
+            border: 2px solid #74c69d;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 20px;
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #1b4d3e;
+            box-shadow: inset 0 0 10px rgba(0,40,0,0.1);
+        }
+        .story-text {
+            display: none;
+        }
+        .story-text.active {
+            display: block;
+        }
+        
+        /* Стили для обменника */
+        .swap-section {
+            background: #f0f7e6;
+            border: 2px solid #74c69d;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: inset 0 0 10px rgba(0,40,0,0.1);
+        }
+        .swap-section h2 {
+            color: #1b4d3e;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        .swap-section h2 span {
+            font-size: 0.6em;
+            color: #2d6a4f;
+        }
+        .swap-container {
+            min-height: 200px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+        .swap-container .links {
+            margin-top: 20px;
+        }
+        .instruction {
+            text-align: left;
+            max-width: 400px;
+            margin: 20px auto 0;
+            color: #1b4d3e;
+            font-size: 0.95em;
+            background: #e9f5e9;
+            padding: 15px 25px;
+            border-radius: 30px;
+        }
+        .instruction ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .instruction li {
+            margin-bottom: 5px;
+        }
+        
+        .footer {
+            background: #2d6a4f;
+            padding: 15px;
+            text-align: center;
+            color: #e9f5e9;
+            border-top: 3px solid #1b4d3e;
+        }
+        .footer a {
+            color: #e9c46a;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <h1>🐨 Ghost Koala <span>$GKOALA</span></h1>
+            <p>Мемкоин с душой и миссией</p>
+        </div>
+        <div class="ornament"></div>
+        
+        <div class="coin-info">
+            <div class="koala-icon">👻🐨</div>
+            <div class="contract-box">
+                <span id="contractAddress">EQD8LA28Gelt6BB4DgD5XWmq8dhGtKBbt4wPfaDE2S1lBySV</span>
+                <button onclick="copyContract()">📋 Копировать</button>
+            </div>
+            <div class="links">
+                <a href="https://dedust.io/ru/coins/EQD8LA28Gelt6BB4DgD5XWmq8dhGtKBbt4wPfaDE2S1lBySV" target="_blank">DeDust</a>
+                <a href="https://dexscreener.com/ton/EQD8LA28Gelt6BB4DgD5XWmq8dhGtKBbt4wPfaDE2S1lBySV" target="_blank">DexScreener</a>
+                <a href="#" target="_blank">Telegram (скоро)</a>
+            </div>
+
+            <!-- Переключатель языков (6 языков) -->
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="switchLang('ru')">🇷🇺 Русский</button>
+                <button class="lang-btn" onclick="switchLang('en')">🇬🇧 English</button>
+                <button class="lang-btn" onclick="switchLang('tr')">🇹🇷 Türkçe</button>
+                <button class="lang-btn" onclick="switchLang('ar')">🇸🇦 العربية</button>
+                <button class="lang-btn" onclick="switchLang('zh')">🇨🇳 中文</button>
+                <button class="lang-btn" onclick="switchLang('ja')">🇯🇵 日本語</button>
+            </div>
+
+            <!-- Истории на 6 языках -->
+            <div class="story">
+                <!-- Русский -->
+                <div id="story-ru" class="story-text active">
+                    <p>🔥 Эта коала пережила ужасный лесной пожар. Её тело не выдержало, но душа — нет. Теперь она — призрак, который бродит по криптобиржам в поисках листьев эвкалипта (читай: токенов). У неё остались маленькие коалята, и они ждут маму дома.</p>
+                    <p>🌿 Помоги её душе собрать средства на поддержку дикой природы и спасение лесов. Каждый купленный токен — это листик эвкалипта для осиротевшей семьи.</p>
+                    <p><strong>Ghost Koala</strong> — мемкоин с душой и целью. Покупай, жертвуй, распространяй. Пусть её душа обретёт покой, а леса — новую жизнь.</p>
+                </div>
+                <!-- English -->
+                <div id="story-en" class="story-text">
+                    <p>🔥 This koala survived a terrible forest fire. Her body couldn't make it, but her soul did. Now she is a ghost wandering through crypto exchanges in search of eucalyptus leaves (read: tokens). She has little joeys left, and they are waiting for their mom at home.</p>
+                    <p>🌿 Help her soul raise funds to support wildlife and save forests. Every token bought is a eucalyptus leaf for an orphaned family.</p>
+                    <p><strong>Ghost Koala</strong> — a memecoin with a soul and a purpose. Donate, buy, spread. May her soul find peace and the forests find new life.</p>
+                </div>
+                <!-- Turkish -->
+                <div id="story-tr" class="story-text">
+                    <p>🔥 Bu koala korkunç bir orman yangınından sağ kurtuldu. Bedeni dayanamadı ama ruhu dayandı. Şimdi o, kripto borsalarında dolaşan bir hayalet, okaliptüs yaprakları (okuyun: tokenler) arıyor. Geride küçük koala yavruları kaldı ve onlar evde annelerini bekliyor.</p>
+                    <p>🌿 Ruhunun vahşi yaşamı desteklemek ve ormanları kurtarmak için fon toplamasına yardım edin. Satın alınan her token, yetim bir aile için bir okaliptüs yaprağıdır.</p>
+                    <p><strong>Ghost Koala</strong> — ruhu ve amacı olan bir memecoindir. Bağış yap, satın al, yay. Ruhu huzur bulsun ve ormanlar yeni bir hayat bulsun.</p>
+                </div>
+                <!-- Arabic (right-to-left) -->
+                <div id="story-ar" class="story-text" dir="rtl">
+                    <p>🔥 هذه الكوالا نجت من حريق غابة مروع. جسدها لم يتحمل، لكن روحها تحملت. الآن هي شبح يتجول في بورصات العملات المشفرة بحثًا عن أوراق الأوكالبتوس (اقرأ: الرموز). لقد تركت صغار الكوالا في المنزل وهم ينتظرون أمهم.</p>
+                    <p>🌿 ساعد روحها في جمع الأموال لدعم الحياة البرية وإنقاذ الغابات. كل رمز يتم شراؤه هو ورقة أوكالبتوس لعائلة يتيمة.</p>
+                    <p><strong>Ghost Koala</strong> هي عملة ميم بروح وهدف. تبرع، اشتر، انشر. عسى أن تجد روحها السلام وتجد الغابات حياة جديدة.</p>
+                </div>
+                <!-- Chinese (Simplified) -->
+                <div id="story-zh" class="story-text">
+                    <p>🔥 这只考拉在一场可怕的森林大火中幸存下来。她的身体没能挺住，但她的灵魂没有。现在她是一个幽灵，在加密货币交易所游荡，寻找桉树叶（也就是代币）。她留下了小考拉宝宝，它们在家等待妈妈。</p>
+                    <p>🌿 帮助她的灵魂筹集资金，支持野生动物，拯救森林。每购买一个代币，就是为孤儿家庭送去一片桉树叶。</p>
+                    <p><strong>Ghost Koala</strong> — 一个有灵魂和目标的模因币。捐赠、购买、传播。愿她的灵魂得到安宁，森林获得新生。</p>
+                </div>
+                <!-- Japanese -->
+                <div id="story-ja" class="story-text">
+                    <p>🔥 このコアラは恐ろしい山火事を生き延びました。彼女の体は耐えられませんでしたが、魂は耐えました。今、彼女は幽霊となり、ユーカリの葉（つまりトークン）を求めて仮想通貨取引所をさまよっています。彼女には小さなコアラの赤ちゃんが残されており、彼らは家で母親を待っています。</p>
+                    <p>🌿 彼女の魂が野生生物を支援し、森林を救うための資金を集めるのを助けてください。購入されたトークンはすべて、孤児となった家族へのユーカリの葉です。</p>
+                    <p><strong>Ghost Koala</strong> — 魂と目的を持つミームコインです。寄付し、購入し、広めてください。彼女の魂が安らぎを見つけ、森林が新たな命を見つけますように。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ornament"></div>
+        
+        <!-- ИСПРАВЛЕННЫЙ ОБМЕННИК USDT/TON (простые кнопки-ссылки) -->
+        <div class="swap-section">
+            <h2>🌿 Эвкалиптовый обменник <span>USDT ⇄ TON</span></h2>
+            <div class="swap-container">
+                <p>Выберите площадку для быстрого обмена:</p>
+                <div class="links">
+                    <a href="https://app.ston.fi/swap?ft=USDT&tt=TON" target="_blank">Обменять на STON.fi →</a>
+                    <a href="https://dedust.io/swap/TON/USDT" target="_blank">Обменять на DeDust →</a>
+                </div>
+                <div class="instruction">
+                    <p><strong>Как обменять:</strong></p>
+                    <ol>
+                        <li>Нажмите на кнопку выбранной биржи.</li>
+                        <li>Подключите свой кошелёк (Tonkeeper, например).</li>
+                        <li>Укажите сумму и подтвердите обмен.</li>
+                        <li>Готово! Токены появятся в кошельке.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ornament"></div>
+        
+        <div class="footer">
+            <p>🍃 Сделано с душой в <a href="#">Шатре Эльмурзы</a> • 2026 • $GKOALA</p>
+        </div>
+    </div>
+
+    <script>
+        // Копирование адреса контракта
+        function copyContract() {
+            const addr = document.getElementById('contractAddress').innerText;
+            navigator.clipboard.writeText(addr).then(() => {
+                alert('Адрес скопирован!');
+            }).catch(() => {
+                alert('Не удалось скопировать. Скопируйте вручную: ' + addr);
+            });
+        }
+
+        // Переключение языков
+        function switchLang(lang) {
+            // Скрыть все тексты
+            document.querySelectorAll('.story-text').forEach(el => el.classList.remove('active'));
+            // Показать выбранный
+            const activeStory = document.getElementById('story-' + lang);
+            if (activeStory) {
+                activeStory.classList.add('active');
+            }
+            // Подсветить кнопку
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
